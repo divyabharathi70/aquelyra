@@ -1,0 +1,1 @@
+export const navLinks = [["hero","Surface"],["overview","Planet"],["regions","Regions"],["resources","Resources"],["specialties","Phenomena"],["marine-life","Life"],["civilization","Aquarians"],["technology","Tech"],["ecosystem","Climate"],["mysteries","Mysteries"]].map(([id,label],i)=>({id,label,index:String(i+1).padStart(2,"0")}));

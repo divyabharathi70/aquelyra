@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@theme {
+  --color-abyss: #061827; --color-ocean: #0b3550; --color-sea: #087f8c; --color-glow: #20d9d2; --color-mystic: #8267e8; --color-pearl: #d8faff;
+  --font-display: "Orbitron", ui-sans-serif, sans-serif; --font-body: "Outfit", ui-sans-serif, sans-serif;
+  --animate-rise: rise 6s linear infinite; --animate-float: float 7s ease-in-out infinite; --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+  @keyframes rise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-110vh) scale(1.1); opacity: 0; } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes pulse-ring { 0% { transform: scale(.6); opacity: .7; } 100% { transform: scale(1.8); opacity: 0; } }
+  @keyframes shimmer { to { background-position: 200% center; } }
+  @keyframes ray-sway { 0%,100% { transform: translateX(-3%); opacity: .55; } 50% { transform: translateX(3%); opacity: 1; } }
+}
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background: var(--color-abyss); color: var(--color-pearl); font-family: var(--font-body); font-weight: 300; line-height: 1.65; overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: var(--font-display); letter-spacing: .04em; }
+  ::selection { background: rgb(32 217 210/.35); }
+  :focus-visible { outline: 2px solid var(--color-glow); outline-offset: 3px; }
+  ::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: var(--color-abyss); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--color-sea), var(--color-mystic)); border-radius: 999px; }
+}
+@utility glass { background: linear-gradient(135deg, rgb(216 250 255/.07), rgb(216 250 255/.015)); border: 1px solid rgb(32 217 210/.18); backdrop-filter: blur(18px) saturate(140%); box-shadow: inset 0 1px 0 rgb(216 250 255/.12), 0 24px 60px -24px rgb(0 0 0/.65); }
+@utility text-glow { text-shadow: 0 0 18px rgb(32 217 210/.55), 0 0 52px rgb(32 217 210/.25); }
+@utility neon-border { border: 1px solid rgb(32 217 210/.35); box-shadow: 0 0 22px -6px rgb(32 217 210/.45), inset 0 0 22px -12px rgb(32 217 210/.5); }
+@utility text-gradient { background: linear-gradient(90deg, var(--color-glow), var(--color-pearl), var(--color-mystic), var(--color-glow)); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s linear infinite; }
+@utility light-rays { background: repeating-linear-gradient(105deg, transparent 0 70px, rgb(32 217 210/.055) 70px 110px, transparent 110px 210px); mask-image: linear-gradient(to bottom, #000, transparent 75%); animation: ray-sway 12s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
